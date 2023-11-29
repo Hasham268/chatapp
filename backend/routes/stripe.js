@@ -20,8 +20,8 @@ router.post("/create-checkout-session", async (req, res) => {
       },
     ],
     mode: "payment",
-    success_url: `http://localhost:3000/chats?success=true`,
-    cancel_url: `http://localhost:3000/chats?canceled=true`,
+    success_url: `${process.env.YOUR_DOMAIN}/chats?success=true`,
+    cancel_url: `${process.env.YOUR_DOMAIN}/chats?canceled=true`,
   });
 
   res.send({ url: session.url });

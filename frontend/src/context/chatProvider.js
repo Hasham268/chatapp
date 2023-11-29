@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import io from "socket.io-client";
 var socket;
-const ENDPOINT = "http://localhost:5000";
+const ENDPOINT = "http://13.53.124.241:5000";
 const ChatContext = createContext();
 
 const ChatProvider = ({ children }) => {

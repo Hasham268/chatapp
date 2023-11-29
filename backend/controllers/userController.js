@@ -67,9 +67,7 @@ const registerUser = asyncHandler(async (req, res) => {
     pic,
   });
 
-  sgMail.setApiKey(
-    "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"
-  );
+  sgMail.setApiKey(process.env.API_KEY);
 
   const message = {
     to: email,
@@ -102,8 +100,8 @@ const registerUser = asyncHandler(async (req, res) => {
 
 const generateZegoToken = (req, res) => {
   try {
-    const appId = parseInt("697202935");
-    const serverSecret = "390a6942b98383948f06a26c7ec6c2b5";
+    const appId = parseInt(process.env.ZEGO_APP_ID);
+    const serverSecret = process.env.ZEGO_SERVER_ID;
     const userId = req.params.userId;
     const effectiveTime = 3600;
     const payload = "";

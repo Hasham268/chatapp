@@ -7,7 +7,7 @@ const chatRoutes = require("./routes/chatRoutes");
 const stripeRoute = require("./routes/stripe");
 const messageRoutes = require("./routes/messageRoutes");
 const { notFound, errorHandler } = require("./middleware/errorHandler");
-
+const cors = require("cors");
 const path = require("path");
 
 const buildpath = path.join(__dirname, "../frontend/build");
@@ -15,7 +15,11 @@ console.log(buildpath)
 const app = express();
 app.use(express.json());
 app.use(express.static(buildpath));
-
+app.use(
+  cors({
+    origin: "*",
+  })
+);
 dotenv.config();
 connectToDB();
 
@@ -33,7 +37,7 @@ app.use("/api/message", messageRoutes);
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = 5000;
+const PORT = process.env.PORT;
 
 const server = app.listen(
   PORT,
@@ -43,7 +47,7 @@ const server = app.listen(
 const io = require("socket.io")(server, {
   pingTimeout: 60000,
   cors: {
-    origin: "http://localhost:3000",
+    origin: "*",
     // credentials: true,
   },
 });

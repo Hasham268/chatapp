@@ -14,14 +14,14 @@ import { MdCall } from "react-icons/md";
 import { BsFillCameraVideoFill } from "react-icons/bs";
 import animationData from "../animations/typing.json";
 import ScrollableChat from "./ScrollableChat";
-// import io from "socket.io-client";
+
 import UpdateGroupChatModal from "./miscellaneous/UpdateGroupChatModal";
 import { BsEmojiSmile } from "react-icons/bs";
 import { GrAttachment } from "react-icons/gr";
 import EmojiPicker from "emoji-picker-react";
 import PhotoPicker from "./miscellaneous/PhotoPicker";
 import { useCallContext } from "../context/callContext";
-// const ENDPOINT = "http://localhost:5000";
+
 var selectedChatCompare;
 
 const SingleChat = ({ fetchAgain, setFetchAgain }) => {

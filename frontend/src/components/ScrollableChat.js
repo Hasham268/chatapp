@@ -46,7 +46,7 @@ const ScrollableChat = ({ messages }) => {
               {m.type === "image" ? (
                 <>
                   <img
-                    src={`http://localhost:5000/${m.content}`}
+                    src={`http://13.53.124.241:5000/${m.content}`}
                     alt={"file img"}
                     width="200"
                     height="200"
