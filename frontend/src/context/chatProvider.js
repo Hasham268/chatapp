@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import io from "socket.io-client";
 var socket;
-const ENDPOINT = "http://13.53.124.241:5000";
+const ENDPOINT = "http://34.228.230.70:5000";
 const ChatContext = createContext();
 
 const ChatProvider = ({ children }) => {
@@ -17,8 +17,6 @@ const ChatProvider = ({ children }) => {
     socket = io(ENDPOINT);
     const userInfo = JSON.parse(localStorage.getItem("userInfo"));
     setUser(userInfo);
-
-
 
     if (!userInfo) history("/");
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -35,7 +33,7 @@ const ChatProvider = ({ children }) => {
         setNotification,
         chats,
         setChats,
-        socket
+        socket,
       }}
     >
       {children}
