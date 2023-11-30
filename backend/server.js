@@ -11,7 +11,7 @@ const cors = require("cors");
 const path = require("path");
 
 const buildpath = path.join(__dirname, "../frontend/build");
-console.log(buildpath)
+
 const app = express();
 app.use(express.json());
 app.use(express.static(buildpath));
@@ -20,7 +20,7 @@ app.use(
     origin: "*",
   })
 );
-dotenv.config();
+dotenv.config({ path: "/home/ubuntu/chatapp/.env" });
 connectToDB();
 
 app.get("/", (req, res) => {
